@@ -1,0 +1,43 @@
+name: Morph CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  dart-and-flutter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - name: Fetch Dart package dependencies & run tests
+        run: |
+          for pkg in morph_core morph_protocol morph_automation morph_design_system morph_platform; do
+            (cd "packages/$pkg" && flutter pub get)
+          done
+          (cd packages/morph_protocol && dart test)
+          (cd packages/morph_automation && dart test)
+      - name: Analyze & test Flutter app
+        run: |
+          cd apps/morph_app
+          flutter pub get
+          flutter analyze --no-fatal-infos
+          flutter test
+
+  linux-agent:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install & test Linux companion agent
+        run: |
+          cd agents/linux_agent
+          pip install -e ".[dev]"
+          pytest -v
+
