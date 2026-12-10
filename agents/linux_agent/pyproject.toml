@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "morph-linux-agent"
+version = "0.1.0"
+description = "Morph Linux Companion Agent (BlueZ, mDNS, WebSocket, GNOME)"
+requires-python = ">=3.11"
+dependencies = [
+  "websockets>=13.0",
+  "zeroconf>=0.132.0",
+  "cryptography>=42.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "pytest-asyncio>=0.24",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
