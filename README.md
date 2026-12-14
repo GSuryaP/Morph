@@ -20,18 +20,6 @@ Morph is a cross-platform, offline-first personalisation and companion-device ap
 |---|---|
 | ![Companion Paired GNOME Sync](assets/companion_paired_gnome_sync.png) | ![Automation Studio](assets/automations_desktop.png) |
 
----
-
-## Architecture
-
-```mermaid
-flowchart LR
-    Client["Flutter Client\n(Android / Linux / Web)"] -->|Platform Channels| CDM["Android CDM\n(Kotlin + CompanionDeviceService)"]
-    Client -->|LAN WebSocket + PIN Auth| Agent["Python Linux Agent\n(Ubuntu)"]
-    Agent -->|zeroconf| MDNS["mDNS (_morph._tcp.local.)"]
-    Agent -->|gsettings| GNOME["GNOME Theme Sync"]
-    Agent -->|bluetoothctl / BlueZ| BT["Bluetooth Adapter"]
-```
 
 ---
 
